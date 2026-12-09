@@ -1,5 +1,9 @@
 #![forbid(unsafe_code)]
 //! Electron desktop web application runtime for SigmaOS
+
+/// Electron domain model: package.json manifest + version matrix.
+pub mod electron;
+
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
