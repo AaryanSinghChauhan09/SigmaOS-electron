@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-electron
 - **Description:** Electron desktop web application runtime for SigmaOS
-- **Implementation:** Rust crate — 2 source file(s), ~437 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~782 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** clippy: pub J enum, struct-literal manifest build (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
