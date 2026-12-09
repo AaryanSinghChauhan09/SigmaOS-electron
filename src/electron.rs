@@ -26,10 +26,9 @@ pub struct ElectronManifest {
     pub scripts: Vec<String>,
 }
 
-/// Minimal JSON value for extraction (no serde dependency assumption —
-/// the crate may or may not have serde; keep a tiny parser).
+/// Minimal JSON value for extraction.
 #[derive(Debug, Clone, PartialEq)]
-enum J {
+pub enum J {
     Null,
     Bool(bool),
     Num(f64),
@@ -200,23 +199,34 @@ fn as_str(j: &J) -> Option<&str> {
 /// Extract the Electron-relevant manifest fields.
 pub fn manifest(json_text: &str) -> Option<ElectronManifest> {
     let j = parse_json(json_text)?;
-    let mut m = ElectronManifest::default();
-    m.name = obj_get(&j, "name").and_then(as_str).map(str::to_string);
-    m.version = obj_get(&j, "version").and_then(as_str).map(str::to_string);
-    m.main = obj_get(&j, "main").and_then(as_str).map(str::to_string);
-    if let Some(J::Obj(deps)) = obj_get(&j, "devDependencies") {
-        m.electron_spec = deps.get("electron").and_then(as_str).map(str::to_string);
-    }
-    if let Some(J::Obj(deps)) = obj_get(&j, "dependencies") {
-        m.dependencies = deps.keys().cloned().collect();
-    }
-    if let Some(J::Obj(build)) = obj_get(&j, "build") {
-        m.build_keys = build.keys().cloned().collect();
-    }
-    if let Some(J::Obj(scripts)) = obj_get(&j, "scripts") {
-        m.scripts = scripts.keys().cloned().collect();
-    }
-    Some(m)
+    let name = obj_get(&j, "name").and_then(as_str).map(str::to_string);
+    let version = obj_get(&j, "version").and_then(as_str).map(str::to_string);
+    let main = obj_get(&j, "main").and_then(as_str).map(str::to_string);
+    let electron_spec = obj_get(&j, "devDependencies")
+        .and_then(|d| obj_get(d, "electron"))
+        .and_then(as_str)
+        .map(str::to_string);
+    let dependencies = match obj_get(&j, "dependencies") {
+        Some(J::Obj(deps)) => deps.keys().cloned().collect(),
+        _ => Vec::new(),
+    };
+    let build_keys = match obj_get(&j, "build") {
+        Some(J::Obj(build)) => build.keys().cloned().collect(),
+        _ => Vec::new(),
+    };
+    let scripts = match obj_get(&j, "scripts") {
+        Some(J::Obj(s)) => s.keys().cloned().collect(),
+        _ => Vec::new(),
+    };
+    Some(ElectronManifest {
+        main,
+        name,
+        version,
+        electron_spec,
+        dependencies,
+        build_keys,
+        scripts,
+    })
 }
 
 /// Electron version → bundled Chromium major + Node major.
