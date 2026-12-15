@@ -336,6 +336,6 @@ mod tests {
     #[test]
     fn json_strings_and_escapes() {
         let j = parse_json(r#"{"a":"x\ny\"z","b":[1,2.5,true,null]}"#).unwrap();
-        assert_eq!(as_str(obj_get(&j, "a")), Some("x\ny\"z"));
+        assert_eq!(obj_get(&j, "a").and_then(as_str), Some("x\ny\"z"));
     }
 }
