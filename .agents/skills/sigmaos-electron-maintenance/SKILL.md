@@ -1,6 +1,6 @@
 ---
 name: sigmaos-electron-maintenance
-description: Maintain SigmaOS-electron (system): Electron desktop web application runtime for SigmaOS
+description: "Maintain SigmaOS-electron (system): Electron desktop web application runtime for SigmaOS"
 ---
 
 # SigmaOS-electron Maintenance & Parity Skill
