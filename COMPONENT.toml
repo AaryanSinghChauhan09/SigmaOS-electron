@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-electron"
 version = "0.1.0"
-category = "platform"
+category = "GUI Frameworks"
 description = "Electron desktop web application runtime for SigmaOS"
 language = "rust"
 license = "GPL-3.0-or-later"
